@@ -1,19 +1,29 @@
-<iframe height="350" src="https://links.growably.com/widget/form/s97V4e18cdN6B8U9VQs4"
-    style="width:100%;height:500px;border:none;border-radius:3px" id="inline-s97V4e18cdN6B8U9VQs4"
-    data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value=""
-    data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate"
-    data-deactivation-value="" data-form-name="Form 12" data-height="605"
-    data-layout-iframe-id="inline-s97V4e18cdN6B8U9VQs4" data-form-id="s97V4e18cdN6B8U9VQs4" title="Form 12"></iframe>
-<script src="https://links.growably.com/js/form_embed.js"></script>
-<!-- 
+<!-- [showLabel]="true" will show label on top of input -->
+
 <div class="ctaForm">
     <form [formGroup]="ctaForm" (ngSubmit)="onCTASubmit()" novalidate>
         <div class="groupControls">
             <h3 *ngIf="isInlineCTASubmitted">Verify your details and provide Consent.</h3>
-            <app-bp-input [label]="'Name'" [placeHolder]="'Jhon Smit'" [type]="'text'"
-                [formControl]="ctaForm?.controls['ctaName']" />
-            <app-bp-input [label]="'Email'" [placeHolder]="'jhon.smit@test.com'" [type]="'email'"
-                [formControl]="ctaForm?.controls['ctaEmail']" />
+            <app-bp-input 
+            
+            label="Name"
+                placeholder="John Smith"
+                [control]="ctaForm.controls['ctaName']" />
+            <app-bp-input label="Email"
+                placeholder="john@gmail.com"
+                type="email"
+                [control]="ctaForm.controls['ctaEmail']"
+                [validationMessages]="{
+                    required: 'Email cannot be empty',
+                    email: 'Enter a valid company email'
+                }" />
+                <app-bp-input label="Phone" placeholder="9876543210" type="tel" [control]="$any(ctaForm.controls['ctaPhone'])"
+                    [validationMessages]="{
+                            required: 'Phone number is required',
+                            pattern: 'Please enter a valid US phone number'
+                        }">
+                </app-bp-input>
+                <app-bp-input label="Company" placeholder="Company." [control]="ctaForm.controls['ctaCompany']" />
 
 
             <div class="formControl consent flex items-start">
@@ -23,16 +33,34 @@
                 </label>
                 <label class="consentLabel " for="consent">
                     <h4>Please Provide your consent.</h4>
-                    <p class="disclimer">
-                        Lorem Ipsum is simply dummy text of the printing and typesetting
-                        industry.Lorem Ipsum has been the industry's standard dummy text
-                        including versions of Lorem Ipsum. Lorem Ipsum has been the industry's
-                        standard dummy text including versions of Lorem Ipsum.
-                    </p>
+
                 </label>
             </div>
+            <!-- <div style="height: 80px;margin-top: 10px;">
+                <div class="errorBlock"
+                    *ngIf="ctaName?.invalid && (ctaName?.dirty || ctaName?.touched) || ctaEmail?.invalid && (ctaEmail?.dirty || ctaEmail?.touched)"
+                    [ngClass]="{ 'active': ctaName?.invalid && (ctaName?.dirty || ctaName?.touched) || ctaEmail?.invalid && (ctaEmail?.dirty || ctaEmail?.touched) }">
+                    <ul>
+                        <li *ngIf="ctaName?.invalid && (ctaName?.dirty || ctaName?.touched)">
+                            <div *ngIf="ctaName?.errors.required">Name is required.</div>
+                            <div *ngIf="ctaName?.errors.minlength">
+                                Name must be atleast 3 letters.
+                            </div>
+                        </li>
+                        <li *ngIf="ctaEmail?.invalid && (ctaEmail?.dirty || ctaEmail?.touched)">
+                            <div *ngIf="ctaEmail?.errors.required">Email is required.</div>
+                            <div *ngIf="ctaEmail?.errors.minlength">
+                                A minimum of 2 letters are required.
+                            </div>
+                            <div *ngIf="ctaEmail?.errors.email">Email is not valid.</div>
+                    </ul>
+
+                </div>
+            </div> -->
+
         </div>
         <div class="actions">
+            <!-- <button type="reset" class="buttonPrimaryOutline" (click)="cancel()">cancel</button> -->
             <bp-button type="reset" title="Cancel" uiType="primary outline" (onClick)="cancel()" [icon]="closeIcon" />
             <bp-button type="submit" title="Submit" uiType="primary" [disabled]="ctaForm.invalid" [icon]="saveIcon"
                 iconPosition="right" />
