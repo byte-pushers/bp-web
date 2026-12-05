@@ -36,7 +36,7 @@
   "dependencies": {
     "@angular/animations": "^16.2.0",
     "@angular/cdk": "^16.2.7",
-    "@angular/common": "^19.2.16",
+    "@angular/common": "^20.3.34",
     "@angular/compiler": "^16.2.0",
     "@angular/core": "^19.2.18",
     "@angular/forms": "^16.2.0",
