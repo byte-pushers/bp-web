@@ -1,9 +1,6 @@
 package software.bytepushers.bpweb.ghl.transformers;
 
-import software.bytepushers.bpweb.ghl.model.BPGoHighLevelContactRequestBody;
-import software.bytepushers.bpweb.ghl.model.BPGoHighLevelContactResponseBody;
-import software.bytepushers.bpweb.ghl.model.GoHighLevelContact;
-import software.bytepushers.bpweb.ghl.model.GoHighLevelInfo;
+import software.bytepushers.bpweb.ghl.model.*;
 import software.bytepushers.bpweb.model.PersonInfo;
 import software.bytepushers.bpweb.model.entity.Address;
 import software.bytepushers.bpweb.model.entity.Person;
@@ -12,6 +9,8 @@ import software.bytepushers.bpweb.model.entity.Phone;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class BPGoHighLevelContactTransformer {
     private static volatile BPGoHighLevelContactTransformer instance;
@@ -32,92 +31,99 @@ public class BPGoHighLevelContactTransformer {
         return instance;
     }
 
-    public GoHighLevelContact transformCreateContactRequest(BPGoHighLevelContactRequestBody requestBody) {
-        GoHighLevelContact goHighLevelContact = new GoHighLevelContact();
+    public GoHighLevelContactResponseBody transformCreateContactRequestBody(BPGoHighLevelContactRequestBody bpGoHighLevelContactRequestBody) {
+        GoHighLevelContactResponseBody goHighLevelContactResponseBody = new GoHighLevelContactResponseBody();
 
-        if (requestBody != null) {
-            Person person = requestBody.getPerson();
+        if (bpGoHighLevelContactRequestBody != null) {
+            Person person = bpGoHighLevelContactRequestBody.getPerson();
 
             if (person != null) {
-                goHighLevelContact.setFirstName(person.getFirstName());
-                goHighLevelContact.setLastName(person.getLastName());
-                goHighLevelContact.setName(person.getFirstName() + " " + person.getLastName());
-                goHighLevelContact.setGender(person.getGender());
-                goHighLevelContact.setEmail(person.getEmail());
-                goHighLevelContact.setWebsite(person.getWebsite());
-                goHighLevelContact.setTimezone(person.getTimezone());
-                goHighLevelContact.setDateOfBirth(person.getDateOfBirth().format(DateTimeFormatter.ofPattern("MM-dd-yyyy")));
-                if (person.getPhone() != null) goHighLevelContact.setPhone(person.getPhone().getNumber());
+                goHighLevelContactResponseBody.setFirstName(person.getFirstName());
+                goHighLevelContactResponseBody.setLastName(person.getLastName());
+                goHighLevelContactResponseBody.setName(person.getFirstName() + " " + person.getLastName());
+                goHighLevelContactResponseBody.setGender(person.getGender());
+                goHighLevelContactResponseBody.setEmail(person.getEmail());
+                goHighLevelContactResponseBody.setWebsite(person.getWebsite());
+                goHighLevelContactResponseBody.setTimezone(person.getTimezone());
+                goHighLevelContactResponseBody.setDateOfBirth(person.getDateOfBirth().format(DateTimeFormatter.ofPattern("MM-dd-yyyy")));
+                if (person.getPhone() != null) goHighLevelContactResponseBody.setPhone(person.getPhone().getNumber());
                 if (person.getAddress() != null) {
                     Address address = person.getAddress();
 
-                    goHighLevelContact.setAddress1(String.join("", address.getStreet()));
-                    goHighLevelContact.setCity(address.getCity());
-                    goHighLevelContact.setState(address.getState());
-                    goHighLevelContact.setPostalCode(address.getZip());
-                    goHighLevelContact.setCountry(address.getCountry());
+                    goHighLevelContactResponseBody.setAddress1(String.join("", address.getStreet()));
+                    goHighLevelContactResponseBody.setCity(address.getCity());
+                    goHighLevelContactResponseBody.setState(address.getState());
+                    goHighLevelContactResponseBody.setPostalCode(address.getZip());
+                    goHighLevelContactResponseBody.setCountry(address.getCountry());
                 }
             }
 
-            GoHighLevelInfo goHighLevelInfo = requestBody.getGoHighLevelInfo();
+            GoHighLevelInfo goHighLevelInfo = bpGoHighLevelContactRequestBody.getGoHighLevelInfo();
 
             if (goHighLevelInfo != null) {
-                goHighLevelContact.setLocationId(goHighLevelInfo.getLocationId());
-                goHighLevelContact.setSource(goHighLevelInfo.getSource());
-                goHighLevelContact.setAssignedTo(goHighLevelInfo.getAssignedTo());
+                goHighLevelContactResponseBody.setLocationId(goHighLevelInfo.getLocationId());
+                goHighLevelContactResponseBody.setSource(goHighLevelInfo.getSource());
+                goHighLevelContactResponseBody.setAssignedTo(goHighLevelInfo.getAssignedTo());
             }
 
-            PersonInfo personInfo = requestBody.getPersonInfo();
+            List<GoHighLevelCustomField> goHighLevelCustomField = bpGoHighLevelContactRequestBody.getCustomFields().stream()
+                    .map(customField ->
+                            new GoHighLevelCustomField(customField.getId(), customField.getId(), customField.getValue())).collect(Collectors.toList());
 
-            if (personInfo != null) goHighLevelContact.setCompanyName(personInfo.getCompanyName());
+            if (!goHighLevelCustomField.isEmpty()) goHighLevelContactResponseBody.setCustomFields(goHighLevelCustomField);
 
+            PersonInfo personInfo = bpGoHighLevelContactRequestBody.getPersonInfo();
 
+            if (personInfo != null) goHighLevelContactResponseBody.setCompanyName(personInfo.getCompanyName());
+
+            goHighLevelContactResponseBody.setTags(bpGoHighLevelContactRequestBody.getTags());
         }
 
-        return goHighLevelContact;
+        return goHighLevelContactResponseBody;
     }
 
-    public BPGoHighLevelContactResponseBody transformCreateContactResponse(GoHighLevelContact goHighLevelContact) {
+    public BPGoHighLevelContactResponseBody transformCreateContactResponseBody(GoHighLevelContactResponseBody goHighLevelContactResponseBody) {
         Person person = new Person();
         GoHighLevelInfo goHighLevelInfo = new GoHighLevelInfo();
         PersonInfo personInfo = new PersonInfo();
 
-        if (goHighLevelContact != null) {
-            person.setFirstName(goHighLevelContact.getFirstName());
-            person.setLastName(goHighLevelContact.getLastName());
-            person.setGender(goHighLevelContact.getGender());
-            person.setEmail(goHighLevelContact.getEmail());
-            person.setWebsite(goHighLevelContact.getWebsite());
-            person.setTimezone(goHighLevelContact.getTimezone());
+        if (goHighLevelContactResponseBody != null) {
+            person.setId(goHighLevelContactResponseBody.getId());
+            person.setFirstName(goHighLevelContactResponseBody.getFirstName());
+            person.setLastName(goHighLevelContactResponseBody.getLastName());
+            person.setGender(goHighLevelContactResponseBody.getGender());
+            person.setEmail(goHighLevelContactResponseBody.getEmail());
+            person.setWebsite(goHighLevelContactResponseBody.getWebsite());
+            person.setTimezone(goHighLevelContactResponseBody.getTimezone());
 
-            if (goHighLevelContact.getDateOfBirth() != null) {
+            if (goHighLevelContactResponseBody.getDateOfBirth() != null) {
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'");
-                LocalDate localDate = LocalDate.parse(goHighLevelContact.getDateOfBirth(), formatter);
+                LocalDate localDate = LocalDate.parse(goHighLevelContactResponseBody.getDateOfBirth(), formatter);
                 person.setDateOfBirth(localDate);
             }
 
-            if (goHighLevelContact.getPhone() != null) {
+            if (goHighLevelContactResponseBody.getPhone() != null) {
                 Phone phone = new Phone();
-                phone.setNumber(goHighLevelContact.getPhone());
+                phone.setNumber(goHighLevelContactResponseBody.getPhone());
                 person.setPhone(phone);
             }
 
             Address address = person.getAddress();
             if (address != null) {
-                if (goHighLevelContact.getAddress1() != null)
-                    address.setStreet(Arrays.asList(goHighLevelContact.getAddress1().split("")));
+                if (goHighLevelContactResponseBody.getAddress1() != null)
+                    address.setStreet(Arrays.asList(goHighLevelContactResponseBody.getAddress1().split("")));
 
-                address.setCity(goHighLevelContact.getCity());
-                address.setState(goHighLevelContact.getState());
-                address.setZip(goHighLevelContact.getPostalCode());
-                address.setCountry(goHighLevelContact.getCountry());
+                address.setCity(goHighLevelContactResponseBody.getCity());
+                address.setState(goHighLevelContactResponseBody.getState());
+                address.setZip(goHighLevelContactResponseBody.getPostalCode());
+                address.setCountry(goHighLevelContactResponseBody.getCountry());
             }
 
-            goHighLevelContact.setLocationId(goHighLevelInfo.getLocationId());
-            goHighLevelContact.setSource(goHighLevelInfo.getSource());
-            goHighLevelContact.setAssignedTo(goHighLevelInfo.getAssignedTo());
+            goHighLevelContactResponseBody.setLocationId(goHighLevelInfo.getLocationId());
+            goHighLevelContactResponseBody.setSource(goHighLevelInfo.getSource());
+            goHighLevelContactResponseBody.setAssignedTo(goHighLevelInfo.getAssignedTo());
 
-            personInfo.setCompanyName(goHighLevelContact.getCompanyName());
+            personInfo.setCompanyName(goHighLevelContactResponseBody.getCompanyName());
         }
 
         BPGoHighLevelContactResponseBody responseBody = new BPGoHighLevelContactResponseBody();

@@ -9,7 +9,7 @@ import software.bytepushers.bpweb.model.entity.ValidatorModel.CreateRequest;
 import software.bytepushers.bpweb.model.entity.ValidatorModel.UpdateRequest;
 import software.bytepushers.bpweb.validator.ApplicationValidator;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.time.LocalDateTime;

@@ -12,6 +12,10 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
+import static org.springframework.http.HttpMethod.POST;
+import static org.springframework.http.HttpMethod.PUT;
+
+
 /**
  * The custom validator implementation.
  */
@@ -19,17 +23,19 @@ import java.util.Set;
 public class ApplicationValidatorImpl implements ConstraintValidator<ApplicationValidator, Object> {
 
     public boolean isValid(Object obj, ConstraintValidatorContext context) {
-        HttpMethod httpMethodType = HttpMethod.resolve(((ServletRequestAttributes) RequestContextHolder
+        HttpMethod httpMethodType = HttpMethod.valueOf(((ServletRequestAttributes) RequestContextHolder
                 .currentRequestAttributes()).getRequest().getMethod());
         Class<?> classType = null;
         if (httpMethodType != null) {
             switch (httpMethodType) {
-                case POST:
+                case HttpMethod m when m.equals(POST):
                     classType = ValidatorModel.CreateRequest.class;
                     break;
-                case PUT:
+                case HttpMethod m when m.equals(PUT):
                     classType = ValidatorModel.UpdateRequest.class;
                     break;
+                default:
+                    throw new IllegalStateException("Unexpected value: " + httpMethodType);
             }
             if (classType != null) {
                 Set<ConstraintViolation<Object>> violations = validateRequest(obj, classType);

@@ -1,40 +1,54 @@
 package software.bytepushers.bpweb.ghl.service;
 
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
-import software.bytepushers.bpweb.ghl.model.BPGoHighLevelContactResponseBody;
-import software.bytepushers.bpweb.ghl.model.GoHighLevelContact;
+import org.springframework.web.client.RestClient;
 import software.bytepushers.bpweb.ghl.model.BPGoHighLevelContactRequestBody;
-import software.bytepushers.bpweb.ghl.model.GoHighLevelContactResponse;
+import software.bytepushers.bpweb.ghl.model.BPGoHighLevelContactResponseBody;
+import software.bytepushers.bpweb.ghl.model.GoHighLevelContactResponseBody;
+import software.bytepushers.bpweb.ghl.model.GoHighLevelCreateContactResponseBody;
 import software.bytepushers.bpweb.ghl.transformers.BPGoHighLevelContactTransformer;
-
-import java.util.Collections;
 
 @Service
 public class GoHighLevelContactRestfulService implements GoHighLevelContactService {
-    private final RestTemplate restTemplate;
+    private final RestClient restClient;
 
-    public GoHighLevelContactRestfulService(RestTemplate restTemplate) {
-        this.restTemplate = restTemplate;
+    public GoHighLevelContactRestfulService(RestClient.Builder restClientBuilder) {
+        this.restClient = restClientBuilder.build();
     }
 
     @Override
     public BPGoHighLevelContactResponseBody createContact(BPGoHighLevelContactRequestBody bpGoHighLevelContactRequestBody) {
 
-        GoHighLevelContact newGoHighLevelContact = BPGoHighLevelContactTransformer.getInstance().transformCreateContactRequest(bpGoHighLevelContactRequestBody);
+        GoHighLevelContactResponseBody newGoHighLevelContactResponseBody = BPGoHighLevelContactTransformer.getInstance().transformCreateContactRequestBody(bpGoHighLevelContactRequestBody);
+        GoHighLevelCreateContactResponseBody goHighLevelCreateContactResponseBody = restClient.post()
+                .uri(GoHighLevelContactService.CONTACT_RESOURCE_URL)
+                .contentType(MediaType.APPLICATION_JSON)
+                .accept(MediaType.APPLICATION_JSON)
+                .header("Authorization", "Bearer pit-751d6a33-35ae-416e-b0f6-6c3c6e00a63e")
+                .header("Version", "2021-07-28")
+                .body(newGoHighLevelContactResponseBody)
+                .retrieve()
+                .body(GoHighLevelCreateContactResponseBody.class);
 
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.APPLICATION_JSON);
-        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
-        headers.set("Authorization", "Bearer pit-751d6a33-35ae-416e-b0f6-6c3c6e00a63e");
-        headers.set("Version", "2021-07-28");
+        return BPGoHighLevelContactTransformer.getInstance().transformCreateContactResponseBody(goHighLevelCreateContactResponseBody.getContact());
+    }
 
-        HttpEntity<GoHighLevelContact> request = new HttpEntity<>(newGoHighLevelContact, headers);
-        GoHighLevelContactResponse goHighLevelContactResponse = restTemplate.postForObject(GoHighLevelContactService.CONTACT_RESOURCE_URL, request, GoHighLevelContactResponse.class);
+    @Override
+    public Boolean deleteContact(String contactId) {
+        ResponseEntity<Void> goHighLevelDeleteContactResponse = restClient.delete()
+                .uri(GoHighLevelContactService.CONTACT_RESOURCE_URL + "{contactId}", contactId)
+                .accept(MediaType.APPLICATION_JSON)
+                .header("Authorization", "Bearer pit-751d6a33-35ae-416e-b0f6-6c3c6e00a63e")
+                .header("Version", "v4")
+                .retrieve()
+                .toBodilessEntity();
 
-        return BPGoHighLevelContactTransformer.getInstance().transformCreateContactResponse(goHighLevelContactResponse.getContact());
+        if (goHighLevelDeleteContactResponse.getStatusCode().is2xxSuccessful()) {
+            return true;
+        } else {
+            return false;
+        }
     }
 }

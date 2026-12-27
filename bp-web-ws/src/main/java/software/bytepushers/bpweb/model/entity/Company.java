@@ -4,7 +4,7 @@ import lombok.Getter;
 import lombok.Setter;
 import software.bytepushers.bpweb.model.entity.ValidatorModel.CreateRequest;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 

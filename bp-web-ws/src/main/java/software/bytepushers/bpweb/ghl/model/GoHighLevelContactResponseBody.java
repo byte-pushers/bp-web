@@ -1,6 +1,5 @@
 package software.bytepushers.bpweb.ghl.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -13,11 +12,9 @@ import static com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL;
 @Setter
 @Getter
 @NoArgsConstructor
-// @JsonInclude(NON_NULL)
-public class GoHighLevelContact {
-    /*@JsonIgnore
+@JsonInclude(NON_NULL)
+public class GoHighLevelContactResponseBody {
     private String id;
-    */
     private String firstName;
     private String lastName;
     private String name;
@@ -32,12 +29,16 @@ public class GoHighLevelContact {
     private String website;
     private String timezone;
     private Boolean dnd;
+    private List<GoHighLevelCustomField> customFields;
     private List<String> tags;
     private String source;
     private String dateOfBirth;
     private String country;
     private String companyName;
     private String assignedTo;
+    private List<GoHighLevelEmail> additionalEmails;
+    private List<GoHighLevelPhone> additionalPhones;
+    private List<GoHighLevelDnDSetting> dndSettings;
     /*@Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;

@@ -1,10 +1,6 @@
 package software.bytepushers.bpweb.utils;
 
 import org.fluttercode.datafactory.impl.DataFactory;
-import software.bytepushers.bpweb.model.dto.HubSpotContactDto;
-import software.bytepushers.bpweb.model.dto.LoginDto;
-import software.bytepushers.bpweb.model.dto.UserDetailsDto;
-import software.bytepushers.bpweb.model.dto.UserDto;
 import software.bytepushers.bpweb.model.dto.enums.AccountTypeEnum;
 import software.bytepushers.bpweb.model.entity.*;
 
@@ -104,7 +100,7 @@ public class ModelUtils {
         return quote;
     }
 
-    public static UserDto userDto() {
+    /*public static UserDto userDto() {
         UserDto userDto = new UserDto();
         UserDetailsDto userDetailsDto = new UserDetailsDto();
         AccountTypeEnum accountType = AccountTypeEnum.PREMIUM;
@@ -143,7 +139,7 @@ public class ModelUtils {
         userEntity.setPassword(USER_BCRYPT_ENCODED_PASSWORD);
         userEntity.setRoles(Collections.singleton(role));
         return userEntity;
-    }
+    }*/
 
     public static Role role() {
         Role role = new Role();
@@ -152,12 +148,12 @@ public class ModelUtils {
         return role;
     }
 
-    public static LoginDto loginDto() {
+    /*public static LoginDto loginDto() {
         LoginDto loginDto = new LoginDto();
         loginDto.setUsername(USER_USERNAME);
         loginDto.setPassword(USER_PASSWORD);
         return loginDto;
-    }
+    }*/
 
     public static AccountType accountType() {
         AccountType accountType = new AccountType();
@@ -166,7 +162,7 @@ public class ModelUtils {
         return accountType;
     }
 
-    public static HubSpotContactDto hubspotContactEntity() {
+    /*public static HubSpotContactDto hubspotContactEntity() {
         HubSpotContactDto hubSpotContactDto = new HubSpotContactDto();
         hubSpotContactDto.setFirstname(USER_FIRST_NAME);
         hubSpotContactDto.setLastname(USER_LAST_NAME);
@@ -175,7 +171,7 @@ public class ModelUtils {
         hubSpotContactDto.setConsent(true);
         hubSpotContactDto.setLandingPageCategory(USER_COMPANY);
         return hubSpotContactDto;
-    }
+    }*/
 
     public static Map hubspotContactResponseEntity() {
         Map hubspotContactResponse = new HashMap();

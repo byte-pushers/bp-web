@@ -4,9 +4,9 @@ import lombok.Getter;
 import lombok.Setter;
 import software.bytepushers.bpweb.model.entity.ValidatorModel.CreateRequest;
 
-import javax.persistence.Column;
-import javax.persistence.ElementCollection;
-import javax.persistence.Entity;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
 import javax.validation.constraints.NotEmpty;
 import java.util.List;
 

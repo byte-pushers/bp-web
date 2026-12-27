@@ -1,5 +1,4 @@
-spring.profiles.active: in-memory
-#spring.profiles.active: local
+spring.profiles.active: no-db
 config:
   numPlaysToPredict: 10
 errors:
