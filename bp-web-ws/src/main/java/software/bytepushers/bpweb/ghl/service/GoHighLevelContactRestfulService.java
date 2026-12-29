@@ -1,5 +1,6 @@
 package software.bytepushers.bpweb.ghl.service;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -14,6 +15,9 @@ import software.bytepushers.bpweb.ghl.transformers.BPGoHighLevelContactTransform
 public class GoHighLevelContactRestfulService implements GoHighLevelContactService {
     private final RestClient restClient;
 
+    @Value("${application.security.api.token.ghl}")
+    private String ghlSecurityApiToken;
+
     public GoHighLevelContactRestfulService(RestClient.Builder restClientBuilder) {
         this.restClient = restClientBuilder.build();
     }
@@ -26,7 +30,7 @@ public class GoHighLevelContactRestfulService implements GoHighLevelContactServi
                 .uri(GoHighLevelContactService.CONTACT_RESOURCE_URL)
                 .contentType(MediaType.APPLICATION_JSON)
                 .accept(MediaType.APPLICATION_JSON)
-                .header("Authorization", "Bearer pit-751d6a33-35ae-416e-b0f6-6c3c6e00a63e")
+                .header("Authorization", "Bearer " + ghlSecurityApiToken)
                 .header("Version", "2021-07-28")
                 .body(newGoHighLevelContactResponseBody)
                 .retrieve()
@@ -40,7 +44,7 @@ public class GoHighLevelContactRestfulService implements GoHighLevelContactServi
         ResponseEntity<Void> goHighLevelDeleteContactResponse = restClient.delete()
                 .uri(GoHighLevelContactService.CONTACT_RESOURCE_URL + "{contactId}", contactId)
                 .accept(MediaType.APPLICATION_JSON)
-                .header("Authorization", "Bearer pit-751d6a33-35ae-416e-b0f6-6c3c6e00a63e")
+                .header("Authorization", "Bearer " + ghlSecurityApiToken)
                 .header("Version", "v4")
                 .retrieve()
                 .toBodilessEntity();

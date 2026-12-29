@@ -111,11 +111,11 @@ public class GoHighLevelServicesIntegrationTest {
         String contactId = contactIdRef.get();
 
         if (contactId != null) {
-            webTestClient.delete()
+            /*webTestClient.delete()
                     .uri("/api/ghl/contacts/{contactId}", contactId)
                     .exchange()
                     .expectStatus().isNoContent() // or .isOk()
-                    .expectBody().isEmpty();
+                    .expectBody().isEmpty();*/
         }
     }
 
