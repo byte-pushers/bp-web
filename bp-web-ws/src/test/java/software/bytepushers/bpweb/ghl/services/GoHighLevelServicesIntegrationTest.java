@@ -70,12 +70,12 @@ public class GoHighLevelServicesIntegrationTest {
                 "customFields": [
                     {
                         "id": "PhVcsvpGnnXmXfOKQAw2",
-                        "key": "email_optin",
+                        "key": "contact.email_optin",
                         "field_value": "true"
                     },
                     {
                         "id": "yaEk5eQ7gfZekbddIHhC",
-                        "key": "email_double_optin",
+                        "key": "contact.email_double_optin",
                         "field_value": "false"
                     }
                 ],
